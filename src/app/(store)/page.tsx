@@ -54,8 +54,10 @@ const testimonials = [
 
 
 export default function HomePage() {
-  const { data: featuredProducts, isLoading: isLoadingProducts } = useFeaturedProducts();
-  const displayedProducts = Array.isArray(featuredProducts) ? featuredProducts : [];
+  const { data: featuredProductsResponse, isLoading: isLoadingProducts } = useFeaturedProducts();
+  const displayedProducts = Array.isArray(featuredProductsResponse?.products)
+    ? featuredProductsResponse!.products
+    : [];
 
   return (
     <>
