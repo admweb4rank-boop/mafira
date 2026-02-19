@@ -4,6 +4,10 @@ test.describe('Auth / Cart merge', () => {
   test('guest adds item → login merges cart to server', async ({ page }) => {
     // add product to local cart as guest
     await page.goto('/joias/anel-selene');
+
+    // wait for client hydration and product details to render
+    await expect(page.getByText('Anel Selene')).toBeVisible({ timeout: 10000 });
+
     await page.click('button:has-text("Adicionar ao carrinho")');
 
     // local cart should show the item
