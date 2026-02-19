@@ -17,7 +17,9 @@ test.describe('Products / Featured images', () => {
 
     const imgs = page.locator('section:has-text("Destaques") img');
     // wait for client-side fetch + hydration to populate images
-    await expect(imgs).toHaveCountGreaterThan(0, { timeout: 10000 });
+    await imgs.first().waitFor({ timeout: 10000 });
+    const count = await imgs.count();
+    expect(count).toBeGreaterThan(0);
 
     const src = await imgs.nth(0).getAttribute('src');
     expect(src).toBeTruthy();
