@@ -1,0 +1,29 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Auth / Cart merge', () => {
+  test('guest adds item → login merges cart to server', async ({ page }) => {
+    // add product to local cart as guest
+    await page.goto('/joias/anel-selene');
+    await page.click('button:has-text("Adicionar ao carrinho")');
+
+    // local cart should show the item
+    await page.goto('/carrinho');
+    await expect(page.getByText('Anel Selene')).toBeVisible({ timeout: 5000 });
+
+    // login (seed user: cliente@teste.com / user123)
+    await page.goto('/auth/login');
+    await page.fill('input[name="email"]', 'cliente@teste.com');
+    await page.fill('input[name="password"]', 'user123');
+    await Promise.all([
+      page.waitForNavigation(),
+      page.click('button:has-text("Entrar")'),
+    ]);
+
+    // after login the cart should be merged into the server cart
+    await page.goto('/carrinho');
+
+    // server-synced indicator + product present
+    await expect(page.getByText('Carrinho sincronizado com sua conta.')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText('Anel Selene')).toBeVisible();
+  });
+});

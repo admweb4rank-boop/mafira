@@ -7,7 +7,7 @@ import type { NextAuthOptions } from 'next-auth';
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma as any),
   session: {
-    strategy: 'database',
+    strategy: 'jwt',
   },
   providers: [
     CredentialsProvider({
@@ -27,18 +27,19 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async session({ session, user }) {
-      // Attach user id and role to the session object available server-side
+    // Support both JWT and database session flows — prefer token when available
+    async session({ session, token, user }) {
       if (session.user) {
-        session.user.id = user.id as string;
-        // @ts-ignore - add role for convenience
-        session.user.role = (user as any).role;
+        session.user.id = (token.sub as string) ?? (user?.id as string);
+        // @ts-ignore - attach role from token or user
+        session.user.role = (token as any)?.role ?? (user as any)?.role;
       }
       return session;
     },
     async jwt({ token, user }) {
       if (user) {
         token.sub = (user as any).id;
+        (token as any).role = (user as any).role;
       }
       return token;
     },
