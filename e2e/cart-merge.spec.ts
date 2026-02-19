@@ -19,16 +19,14 @@ test.describe('Auth / Cart merge', () => {
     await expect(page.locator('input[name="email"]')).toBeVisible({ timeout: 10000 });
     await page.fill('input[name="email"]', 'cliente@teste.com');
     await page.fill('input[name="password"]', 'user123');
-    await Promise.all([
-      page.waitForNavigation(),
-      page.click('button:has-text("Entrar")'),
-    ]);
+    await page.click('button:has-text("Entrar")');
+    await page.waitForURL('**/');
 
     // after login the cart should be merged into the server cart
     await page.goto('/carrinho');
 
     // server-synced indicator + product present
     await expect(page.getByText('Carrinho sincronizado com sua conta.')).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText('Anel Selene')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Anel Selene' })).toBeVisible();
   });
 });
