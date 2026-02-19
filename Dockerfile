@@ -40,6 +40,6 @@ USER nextjs
 EXPOSE 3004
 
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-  CMD wget --quiet --tries=1 -O /dev/null http://0.0.0.0:3004/ || exit 1
+  CMD wget --quiet --tries=1 -O /dev/null http://127.0.0.1:3004/ || exit 1
 
 CMD ["node", "server.js"]
