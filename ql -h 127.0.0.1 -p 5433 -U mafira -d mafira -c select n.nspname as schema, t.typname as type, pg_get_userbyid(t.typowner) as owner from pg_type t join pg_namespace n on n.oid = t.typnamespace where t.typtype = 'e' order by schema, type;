@@ -1,0 +1,24 @@
+                                            List of data types
+ Schema |      Name       | Internal name | Size |  Elements  |  Owner   | Access privileges | Description 
+--------+-----------------+---------------+------+------------+----------+-------------------+-------------
+ public | "AddressType"   | AddressType   | 4    | SHIPPING  +| postgres |                   | 
+        |                 |               |      | BILLING    |          |                   | 
+ public | "CouponType"    | CouponType    | 4    | PERCENTAGE+| postgres |                   | 
+        |                 |               |      | FIXED      |          |                   | 
+ public | "OrderStatus"   | OrderStatus   | 4    | PENDING   +| postgres |                   | 
+        |                 |               |      | CONFIRMED +|          |                   | 
+        |                 |               |      | PROCESSING+|          |                   | 
+        |                 |               |      | SHIPPED   +|          |                   | 
+        |                 |               |      | DELIVERED +|          |                   | 
+        |                 |               |      | CANCELLED +|          |                   | 
+        |                 |               |      | REFUNDED   |          |                   | 
+ public | "PaymentStatus" | PaymentStatus | 4    | PENDING   +| postgres |                   | 
+        |                 |               |      | PAID      +|          |                   | 
+        |                 |               |      | FAILED    +|          |                   | 
+        |                 |               |      | REFUNDED  +|          |                   | 
+        |                 |               |      | CANCELLED  |          |                   | 
+ public | "UserRole"      | UserRole      | 4    | CUSTOMER  +| postgres |                   | 
+        |                 |               |      | ADMIN     +|          |                   | 
+        |                 |               |      | MANAGER    |          |                   | 
+(5 rows)
+

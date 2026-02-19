@@ -1,0 +1,12 @@
+node_modules
+.git
+.env.local
+.env.development
+*.md
+.vscode
+.DS_Store
+.next
+dist
+coverage
+.turbo
+

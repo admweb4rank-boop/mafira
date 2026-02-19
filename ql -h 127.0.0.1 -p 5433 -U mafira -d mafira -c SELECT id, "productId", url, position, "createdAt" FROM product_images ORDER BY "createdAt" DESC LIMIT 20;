@@ -1,0 +1,9 @@
+  id   | productId |                url                 | position |        createdAt        
+-------+-----------+------------------------------------+----------+-------------------------
+ img-1 | prod-1    | /images/products/anel-selene.jpg   |        0 | 2026-02-04 11:05:34.321
+ img-2 | prod-2    | /images/products/colar-artemis.jpg |        0 | 2026-02-04 11:05:34.321
+ img-3 | prod-3    | /images/products/brinco-hecate.jpg |        0 | 2026-02-04 11:05:34.321
+ img-4 | prod-4    | /images/products/pulseira-nyx.jpg  |        0 | 2026-02-04 11:05:34.321
+ img-5 | prod-5    | /images/products/anel-isis.jpg     |        0 | 2026-02-04 11:05:34.321
+(5 rows)
+
