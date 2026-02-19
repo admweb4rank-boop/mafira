@@ -15,7 +15,7 @@ test.describe('Auth / Cart merge', () => {
     await expect(page.getByRole('link', { name: 'Anel Selene' })).toBeVisible({ timeout: 5000 });
 
     // login (seed user: cliente@teste.com / user123)
-    await page.goto('/auth/login');
+    await page.goto('/login');
     await page.fill('input[name="email"]', 'cliente@teste.com');
     await page.fill('input[name="password"]', 'user123');
     await Promise.all([
