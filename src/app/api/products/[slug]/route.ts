@@ -16,11 +16,8 @@ export async function GET(
         images: {
           orderBy: { position: 'asc' },
         },
-        categories: {
-          include: {
-            category: true,
-          },
-        },
+        // single relation to Category (product.category)
+        category: true,
         variants: {
           where: { isActive: true },
           orderBy: { price: 'asc' },
@@ -49,22 +46,16 @@ export async function GET(
       );
     }
 
-    // Buscar produtos relacionados da mesma categoria
+    // Buscar produtos relacionados pela mesma categoria (produto tem uma categoryId)
     const relatedProducts = await prisma.product.findMany({
       where: {
         isActive: true,
         id: { not: product.id },
-        categories: {
-          some: {
-            categoryId: {
-              in: product.categories.map((c) => c.categoryId),
-            },
-          },
-        },
+        categoryId: product.categoryId,
       },
       include: {
         images: {
-          orderBy: { sortOrder: 'asc' },
+          orderBy: { position: 'asc' },
           take: 1,
         },
       },
