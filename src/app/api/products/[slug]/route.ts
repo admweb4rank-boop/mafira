@@ -6,14 +6,15 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const product = await prisma.product.findUnique({
+    // findFirst used because we need to filter `isActive` as well
+    const product = await prisma.product.findFirst({
       where: {
         slug: (await params).slug,
         isActive: true,
       },
       include: {
         images: {
-          orderBy: { sortOrder: 'asc' },
+          orderBy: { position: 'asc' },
         },
         categories: {
           include: {
