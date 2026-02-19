@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Quick validation (local / production)
+
+- Seed the DB (local):
+  - npm run db:seed
+- Start production build locally:
+  - npm run build && PORT=3004 npm start
+- Health check:
+  - curl http://127.0.1.1:3004/api/healthz
+- Verify featured products + images:
+  - curl http://127.0.1.1:3004/api/products?limit=8
+  - Open http://127.0.1.1:3004/ and confirm the `Destaques` section shows images
+- In production (domain):
+  - https://mafira.com.br/ (Destaques deve exibir imagens de exemplo)
+
+These commands are useful to confirm the finalization steps and verify the example images are correctly served.
