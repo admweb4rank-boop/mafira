@@ -12,8 +12,23 @@ test.describe('Products / Featured images', () => {
   });
 
   test('Homepage displays images in Destaques', async ({ page }) => {
+    // capture browser console for debugging
+    page.on('console', (m) => console.log('BROWSER:', m.type(), m.text()));
+
     await page.goto('/');
     await expect(page.getByText('Destaques')).toBeVisible({ timeout: 5000 });
+
+    // check direct client fetch result (debug)
+    const apiRes = await page.evaluate(async () => {
+      try {
+        const r = await fetch('/api/products?featured=true&limit=8');
+        const body = await r.text();
+        return { status: r.status, body };
+      } catch (err) {
+        return { error: String(err) };
+      }
+    });
+    console.log('BROWSER /api/products =>', apiRes);
 
     const imgs = page.locator('section:has-text("Destaques") img');
     // wait for client-side fetch + hydration to populate images
