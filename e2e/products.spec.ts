@@ -12,8 +12,10 @@ test.describe('Products / Featured images', () => {
   });
 
   test('Homepage displays images in Destaques', async ({ page }) => {
-    // capture browser console for debugging
+    // capture browser console & network failures for debugging
     page.on('console', (m) => console.log('BROWSER:', m.type(), m.text()));
+    page.on('requestfailed', (req) => console.log('REQ FAILED:', req.url(), req.failure()?.errorText));
+    page.on('response', (res) => { if (res.status() >= 400) console.log('RESP:', res.status(), res.url()); });
 
     await page.goto('/');
     await expect(page.getByText('Destaques')).toBeVisible({ timeout: 5000 });
@@ -30,8 +32,16 @@ test.describe('Products / Featured images', () => {
     });
     console.log('BROWSER /api/products =>', apiRes);
 
+    // dump Destaques section DOM for debugging
+    const destaqueHtml = await page.evaluate(() => {
+      const sections = Array.from(document.querySelectorAll('section'));
+      const s = sections.find((el) => el.textContent && el.textContent.includes('Destaques'));
+      return s ? s.innerHTML.slice(0, 500) : null;
+    });
+    console.log('DESTAQUES HTML (snippet):', destaqueHtml);
+
     const imgs = page.locator('section:has-text("Destaques") img');
-    // wait for client-side fetch + hydration to populate images
+    // wait for client-side hydration to populate images
     await imgs.first().waitFor({ timeout: 10000 });
     const count = await imgs.count();
     expect(count).toBeGreaterThan(0);
