@@ -6,13 +6,13 @@ test.describe('Auth / Cart merge', () => {
     await page.goto('/joias/anel-selene');
 
     // wait for client hydration and product details to render
-    await expect(page.getByText('Anel Selene')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('heading', { name: 'Anel Selene' })).toBeVisible({ timeout: 10000 });
 
     await page.click('button:has-text("Adicionar ao carrinho")');
 
     // local cart should show the item
     await page.goto('/carrinho');
-    await expect(page.getByText('Anel Selene')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('link', { name: 'Anel Selene' })).toBeVisible({ timeout: 5000 });
 
     // login (seed user: cliente@teste.com / user123)
     await page.goto('/auth/login');
