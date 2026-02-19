@@ -19,7 +19,6 @@ export async function GET(
         // single relation to Category (product.category)
         category: true,
         variants: {
-          where: { isActive: true },
           orderBy: { price: 'asc' },
         },
         reviews: {
