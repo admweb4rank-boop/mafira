@@ -20,7 +20,9 @@ test.describe('Auth / Cart merge', () => {
     await page.fill('input[name="email"]', 'cliente@teste.com');
     await page.fill('input[name="password"]', 'user123');
     await page.click('button:has-text("Entrar")');
-    await page.waitForURL('**/');
+
+    // wait for the auth callback (credentials) to respond — then continue
+    await page.waitForResponse((r) => r.url().includes('/api/auth') && (r.status() === 200 || r.status() === 302), { timeout: 10000 });
 
     // after login the cart should be merged into the server cart
     await page.goto('/carrinho');
